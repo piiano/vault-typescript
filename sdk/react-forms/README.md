@@ -8,23 +8,14 @@
   </a>
 </p>
 
-# @piiano/react-forms
+# @piiano/react-forms (retired)
 
-This is the Piiano Forms SDK for React.
+> **Retired on 13 December 2026.** Piiano Forms depends on protected iframes served by
+> `cdn.piiano.com`. That CDN is being retired. Existing npm installations also require
+> those files, including when Vault is self-hosted. Replace this integration before
+> collecting or displaying sensitive data. No further releases are planned.
 
-It provides a React components to easily integrate Piiano Forms into your React application.
-
-Piiano Forms make your forms compliant with PCI or any other privacy regulation by tokenizing sensitive data before submitting it to
-your backend.
-
-Piiano Forms is a secure way to collect sensitive data from your users without having to worry about the security implications of handling that data yourself.
-
-It allows you to collect sensitive data such as credit card information, social security numbers, and other personal information in a secure way and store it in Piiano Vault.
-
-> **Note:**
->
-> This package is compatible with Vault version 1.15.1.
-> For a version compatible with other versions of Vault, check [other versions of this package](https://www.npmjs.com/package/@piiano/react-forms?activeTab=versions).
+The following API documentation is retained for teams migrating existing integrations.
 
 ## When to use Piiano Forms
 
@@ -66,28 +57,6 @@ With Piiano Vault and the Piiano Forms SDK, you can eliminate the need to handle
 in Piiano Vault.
 Vault can store the card details securely and give you a secured tokens you can pass to your backend instead.
 Using the tokens you can then charge the card, without ever exposing the card details to your backend.
-
-## Installation
-
-You can install this package using `npm`, `yarn` or `pnpm`:
-
-### `npm`
-
-```bash
-npm install @piiano/react-forms
-```
-
-### `yarn`
-
-```bash
-yarn add @piiano/react-forms
-```
-
-### `pnpm`
-
-```bash
-pnpm add @piiano/react-forms
-```
 
 ## Importing
 

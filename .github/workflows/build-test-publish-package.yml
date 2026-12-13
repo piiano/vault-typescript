@@ -31,9 +31,7 @@ on:
         description: 'Token for NPM registry'
         required: true
 
-# Necessary for AWS assume role.
 permissions:
-  id-token: write
   contents: read
 
 jobs:
@@ -101,13 +99,6 @@ jobs:
         env:
           VAULT_VERSION: ${{ inputs.vault_version }}
           PVAULT_SERVICE_LICENSE: ${{ secrets.PVAULT_SERVICE_LICENSE }}
-
-      - name: Configure aws credentials
-        if: inputs.bump != 'none' && github.ref_name == 'main'
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::202832695688:role/vault-saas-prod-piiano-vault-typescript-github-actions
-          aws-region: us-east-2
 
       - name: Configure NPM credentials
         if: inputs.bump != 'none' && github.ref_name == 'main'

@@ -8,16 +8,20 @@
   </a>
 </p>
 
-# @piiano/forms
+# @piiano/forms (retired)
 
-Make your forms compliant with PCI or any other privacy regulation by securely managing sensitive data before submitting it to your backend. Using `@piiano/forms`, you can tokenize, encrypt, or store sensitive data directly in Piiano Vault without exposing it to your backend.
+> **Retired on 13 December 2026.** Piiano Forms depends on protected iframes served by
+> `cdn.piiano.com`. That CDN is being retired. Existing npm installations also require
+> those files, including when Vault is self-hosted. Replace this integration before
+> collecting or displaying sensitive data. No further releases are planned.
+
+The following API documentation is retained for teams migrating existing integrations.
 
 ## Table of Contents
 
 - [When to Use Piiano Forms](#when-to-use-piiano-forms)
   - [Example Use Cases](#example-use-cases)
 - [How It Works](#how-it-works)
-- [Setup](#setup)
 - [API](#api)
   - [createProtectedForm](#createprotectedform)
     - [Overview](#overview)
@@ -33,7 +37,6 @@ Make your forms compliant with PCI or any other privacy regulation by securely m
     - [Usage](#usage-2)
 - [Recommended Vault Authorization Techniques](#recommended-vault-authorization-techniques)
 - [Benefits of Using Piiano Vault with Piiano Forms](#benefits-of-using-piiano-vault-with-piiano-forms)
-- [Getting Started](#getting-started)
 
 ## When to Use Piiano Forms
 
@@ -54,49 +57,6 @@ Piiano Forms interacts exclusively with Piiano Vault, ensuring that all sensitiv
 2. The form iframe is served with strict CSP (Content Security Policy) headers, making it a sandbox that prevents PII from leaking out, while allowing exclusive communication with the Vault.
 
 This architecture ensures that even if the parent browsing context is compromised (e.g., via a malicious package or XSS attack), the attacker cannot access the iframe content or manipulate the communication with the Vault.
-
-## Setup
-
-To use Piiano Forms, you need to have a Piiano Vault instance set up.
-
-If you don’t have one, you can [sign up for a free sandbox vault](https://app.piiano.io/register) to get started.
-
-Once you have your Vault set up, you can include the `@piiano/forms` package in your project with a package manager or directly from our CDN.
-
-### `npm`
-
-```bash
-npm install @piiano/forms
-```
-
-### `yarn`
-
-```bash
-yarn add @piiano/forms
-```
-
-### `pnpm`
-
-```bash
-pnpm add @piiano/forms
-```
-
-### CDN
-
-```html
-<script src="https://cdn.piiano.com/pvault-forms-lib-v2.4.3.js"></script>
-```
-
-> **Note**
-> 
-> The CDN version of the library is available in few versions:
-> - `pvault-forms-lib-latest.js`: The latest version of the library.
-> - `pvault-forms-lib-vX.js`: The latest version with the vX major version.
-> - `pvault-forms-lib-vX.Y.js`: The latest version in the vX.Y major & minor version.
-> - `pvault-forms-lib-vX.Y.Z.js`: Get an exact version of the library by specifying the full version number.
-> 
-> It is recommended to use the specific version of the library in production and not the latest version to avoid breaking changes.
-> To get a list of the versions available, you can check the [@piiano/forms](https://www.npmjs.com/package/@piiano/forms?activeTab=versions) package versions page.
 
 ## API
 
@@ -349,8 +309,3 @@ To further enhance the security of your integration with Piiano Vault, it is rec
 - **Security**: Sensitive data is never exposed to your backend; it’s handled directly by Piiano Vault.
 - **Privacy Compliance**: Easily meet privacy regulations (e.g., PCI) by securing sensitive data through tokenization, encryption, and safe storage.
 - **Minimized Risk**: By isolating sensitive data collection in a secure iframe, the risk of compromise through frontend vulnerabilities (such as XSS attacks) is significantly reduced.
-
-## Getting Started
-
-- [Set Up Vault](https://piiano.com/docs/setup) to start collecting, storing, and managing sensitive data securely.
-- Install `@piiano/forms` via `npm`, `yarn` or `pnpm`, and follow the examples above to integrate secure forms into your application.
