@@ -46,7 +46,7 @@ jobs:
           # Meaning it is missing changes that are committed by the workflow itself.
           # Explicitly set ref to the branch name, so we pull the latest changes committed by the CI.
           ref: ${{ github.ref_name }}
-          token: ${{ secrets.CICD_RELEASES_PAT }}
+          token: ${{ inputs.bump == 'none' && github.token || secrets.CICD_RELEASES_PAT }}
 
       - uses: pnpm/action-setup@v4
         name: Install pnpm
